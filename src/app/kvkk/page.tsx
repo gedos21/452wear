@@ -19,9 +19,9 @@ export default function KvkkPage() {
           items={[
             <>Adres: <Slot>{COMPANY.address}</Slot></>,
             <>Vergi dairesi / numarası: <Slot>{COMPANY.taxOffice}</Slot> / <Slot>{COMPANY.taxNumber}</Slot></>,
-            <>MERSİS: <Slot>{COMPANY.mersis}</Slot></>,
+            ...(COMPANY.mersis ? [<>MERSİS: <Slot>{COMPANY.mersis}</Slot></>] : []),
             <>E-posta: <Slot>{COMPANY.email}</Slot></>,
-            <>KEP: <Slot>{COMPANY.kep}</Slot></>,
+            ...(COMPANY.kep ? [<>KEP: <Slot>{COMPANY.kep}</Slot></>] : []),
           ]}
         />
       </Section>
@@ -173,7 +173,12 @@ export default function KvkkPage() {
         <P>
           Taleplerini, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında
           Tebliğ&apos;e uygun şekilde <Slot>{COMPANY.address}</Slot> adresine
-          yazılı olarak veya <Slot>{COMPANY.kep}</Slot> KEP adresine
+          yazılı olarak
+          {COMPANY.kep ? (
+            <>
+              {" "}veya <Slot>{COMPANY.kep}</Slot> KEP adresine
+            </>
+          ) : null}{" "}
           iletebilirsin. Başvurular en geç otuz gün içinde sonuçlandırılır.
         </P>
         <P>

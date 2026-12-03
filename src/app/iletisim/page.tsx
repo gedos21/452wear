@@ -78,11 +78,16 @@ export default function ContactPage() {
         />
       ),
     },
-    {
-      baslik: "Adres",
-      aciklama: COMPANY.legalName,
-      deger: <Deger deger={COMPANY.address} />,
-    },
+    // İşletme adresi mağazayla aynıysa ayrı kart olarak tekrarlanmaz.
+    ...(COMPANY.address === STORE.address
+      ? []
+      : [
+          {
+            baslik: "Adres",
+            aciklama: COMPANY.legalName,
+            deger: <Deger deger={COMPANY.address} />,
+          },
+        ]),
     {
       baslik: "İade adresi",
       aciklama: "İade gönderileri için",
@@ -129,16 +134,23 @@ export default function ContactPage() {
             <div className="mt-14 max-w-4xl border-t border-border/70 pt-5 micro text-foreground/45">
               <p className="flex flex-wrap gap-x-6 gap-y-2">
                 <span>
+                  Satıcı: <Deger deger={COMPANY.legalName} />
+                </span>
+                <span>
                   Vergi dairesi / no:{" "}
                   <Deger deger={COMPANY.taxOffice} /> ·{" "}
                   <Deger deger={COMPANY.taxNumber} />
                 </span>
-                <span>
-                  MERSİS: <Deger deger={COMPANY.mersis} />
-                </span>
-                <span>
-                  KEP: <Deger deger={COMPANY.kep} />
-                </span>
+                {COMPANY.mersis && (
+                  <span>
+                    MERSİS: <Deger deger={COMPANY.mersis} />
+                  </span>
+                )}
+                {COMPANY.kep && (
+                  <span>
+                    KEP: <Deger deger={COMPANY.kep} />
+                  </span>
+                )}
               </p>
             </div>
           </Reveal>

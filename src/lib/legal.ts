@@ -81,16 +81,21 @@ export const LEGAL_PAGES: LegalPage[] = [
 ];
 
 /**
- * Şirket bilgileri henüz belli olmadığı için placeholder. Bilgiler
- * netleştiğinde YALNIZCA burası doldurulacak; metinler otomatik güncellenir.
+ * Satıcı bilgileri (vergi levhası). Satışlar Mesut Soğuksu'nun şahıs
+ * işletmesi üzerinden yapılır; yasal metinler YALNIZCA buradan okur.
+ * "[...]" kalan alanlar sayfada doldurulacak alan olarak işaretli görünür.
+ *
+ * Şahıs işletmesinde MERSİS ve KEP yoktur (null): sayfalar bu satırları
+ * göstermez. Şirkete geçilirse değerleri yazmak yeterli.
+ * TC kimlik numarası satıcı bilgisi olarak gerekmez; sitede yayımlanmaz.
  */
 export const COMPANY = {
-  legalName: "[ŞİRKET UNVANI]",
+  legalName: "Mesut Soğuksu",
   brand: "452WEAR",
-  taxOffice: "[VERGİ DAİRESİ]",
-  taxNumber: "[VERGİ NUMARASI]",
-  mersis: "[MERSİS NUMARASI]",
-  address: "[ŞİRKET ADRESİ]",
+  taxOffice: "Köprübaşı",
+  taxNumber: "7720074498",
+  mersis: null as string | null,
+  address: "Yeni Mahallesi, İsmetpaşa Caddesi No:40/A, Altınordu / Ordu",
   email: "[DESTEK E-POSTASI]",
   phone: "0546 155 76 43",
   /**
@@ -98,7 +103,7 @@ export const COMPANY = {
    * rakam (ör. 905321234567). Placeholder kaldıkça buton görünmez.
    */
   whatsapp: "905461557643",
-  kep: "[KEP ADRESİ]",
+  kep: null as string | null,
   returnAddress: "[İADE ADRESİ]",
 } as const;
 

@@ -13,10 +13,10 @@ export default function PreInfoPage() {
       <Section no={1} title="Satıcı Bilgileri">
         <List
           items={[
-            <>Unvan: <Slot>{COMPANY.legalName}</Slot></>,
+            <>Ad soyad / unvan: <Slot>{COMPANY.legalName}</Slot></>,
             <>Adres: <Slot>{COMPANY.address}</Slot></>,
             <>Vergi dairesi / numarası: <Slot>{COMPANY.taxOffice}</Slot> / <Slot>{COMPANY.taxNumber}</Slot></>,
-            <>MERSİS: <Slot>{COMPANY.mersis}</Slot></>,
+            ...(COMPANY.mersis ? [<>MERSİS: <Slot>{COMPANY.mersis}</Slot></>] : []),
             <>Telefon: <Slot>{COMPANY.phone}</Slot></>,
             <>E-posta: <Slot>{COMPANY.email}</Slot></>,
           ]}
